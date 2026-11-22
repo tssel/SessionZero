@@ -586,6 +586,12 @@
       gap: 12px;
     }
 
+    .minute-adjustments {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .timer-controls .btn,
     .timer-controls .btn-primary {
       height: 48px;
@@ -1126,10 +1132,10 @@
             <span class="material-symbols-rounded mr-1">pause</span>
             <span>Pause</span>
           </button>
-          <button class="btn" id="subtractMinuteButton" type="button" aria-label="Subtract minutes" title="Subtract minutes">
-            <span class="material-symbols-rounded mr-1">remove</span>
-            <span>had a break?</span>
-          </button>
+          <div class="minute-adjustments">
+            <button class="btn" id="subtractMinuteButton" type="button" aria-label="Subtract minutes" title="Subtract minutes">-</button>
+            <button class="btn" id="addMinuteButton" type="button" aria-label="Add minutes" title="Add minutes">+</button>
+          </div>
           <button class="btn" id="endButton" type="button">
             <span class="material-symbols-rounded mr-1">square</span>
             <span>End Session</span>
@@ -1283,6 +1289,7 @@
     const timerDurationField = document.getElementById("timerDurationField");
     const timerDurationInput = document.getElementById("timerDurationInput");
     const subtractMinuteButton = document.getElementById("subtractMinuteButton");
+    const addMinuteButton = document.getElementById("addMinuteButton");
 
     let timer = readJSON(TIMER_KEY, null);
     let clockInterval = null;
@@ -1469,6 +1476,23 @@
       }
 
       timer.elapsedBeforePause = Math.max(0, elapsedMilliseconds() - minutesToSubtract * 60000);
+      timer.startedAt = Date.now();
+      saveTimer();
+      updateClock();
+    });
+
+    addMinuteButton.addEventListener("click", () => {
+      if (!timer) return;
+      const answer = window.prompt("How many minutes should be added?", "1");
+      if (answer === null) return;
+
+      const minutesToAdd = Number(answer);
+      if (!Number.isFinite(minutesToAdd) || minutesToAdd <= 0) {
+        window.alert("Enter a number greater than 0.");
+        return;
+      }
+
+      timer.elapsedBeforePause = elapsedMilliseconds() + minutesToAdd * 60000;
       timer.startedAt = Date.now();
       saveTimer();
       updateClock();
