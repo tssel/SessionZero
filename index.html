@@ -1126,6 +1126,103 @@
       }
       .sidebar-nav .tab .nav-text { display: inline; }
     }
+
+    /* Start spread */
+    .workspace:has(#startScreen.active), html[data-theme="dark"] .workspace:has(#startScreen.active) { padding: 0; }
+    .workspace #startScreen.active { display: flex; max-width: none; }
+    .book-page {
+      position: relative;
+      flex: 1 1 420px;
+      min-width: 0;
+      min-height: 772px;
+      padding: 48px 52px 80px;
+    }
+    .book-page-left {
+      border-right: 1px solid var(--rule);
+      box-shadow: inset -28px 0 32px -24px rgba(70, 50, 20, .35);
+    }
+    .book-page-right { box-shadow: inset 28px 0 32px -24px rgba(70, 50, 20, .3); }
+    .page-number { position: absolute; right: 52px; bottom: 45px; color: var(--muted); font-size: 16px; }
+    .start-page { padding-top: 92px; }
+    .start-page .screen-heading { margin-bottom: 32px; }
+    .start-page .screen-heading h2 { font-size: 46px; font-weight: 600; letter-spacing: 0; }
+    .start-page .screen-heading p { color: var(--muted); font-size: 20px; font-style: italic; }
+    .start-page .field-label { font-size: 21px; font-weight: 600; }
+    .start-page .field-label .material-symbols-rounded,
+    .mode-option .material-symbols-rounded,
+    .previous-heading .material-symbols-rounded,
+    #startButton .material-symbols-rounded { display: none; }
+    .start-page legend.field-label { font-size: 16px; }
+    body #goalInput, html[data-theme="dark"] body #goalInput {
+      min-height: 160px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: repeating-linear-gradient(transparent 0 39px, var(--rule) 39px 40px);
+      color: var(--ink);
+      font-size: 24px;
+      font-style: italic;
+      line-height: 40px;
+    }
+    #goalInput:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .mode-option, html[data-theme="dark"] .mode-option {
+      height: 50px;
+      border: 1px solid var(--muted);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+    }
+    .mode-switch input:checked + .mode-option, html[data-theme="dark"] .mode-switch input:checked + .mode-option {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--cream);
+    }
+    .mode-switch input:focus-visible + .mode-option { outline: 2px solid var(--ink); outline-offset: 2px; }
+    body #startButton, html[data-theme="dark"] body #startButton {
+      height: 58px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--red) !important;
+      color: var(--cream) !important;
+      font-size: 21px;
+    }
+    body #startButton:disabled, html[data-theme="dark"] body #startButton:disabled { opacity: .5; }
+    .previous-heading { margin: 0; font-size: 30px; font-weight: 600; }
+    .contents-label { margin: 2px 0 18px; color: var(--muted); font-size: 18px; font-style: italic; }
+    #previousTasksList { max-height: 590px; overflow-y: auto; }
+    #previousTasksList .card, html[data-theme="dark"] #previousTasksList .card {
+      min-height: 76px;
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    #previousTasksList .card > button:first-child { padding: 12px 0; color: var(--ink); font-size: 21px; line-height: 1.15; overflow-wrap: anywhere; }
+    #previousTasksList .card > button:first-child span { color: var(--muted); font-size: 15px; font-style: italic; }
+    body #previousTasksList .btn, html[data-theme="dark"] body #previousTasksList .btn {
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--red);
+      font-size: 28px;
+      box-shadow: none;
+    }
+    @media (max-width: 799px) {
+      .workspace #startScreen.active { display: block; }
+      .book-page { min-height: 0; padding: 48px 24px 80px; }
+      .start-page { min-height: 680px; padding-top: 92px; }
+      .book-page-left { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .page-number { right: 24px; bottom: 35px; }
+      .start-page .screen-heading h2 { font-size: 38px; }
+      #previousTasksList { max-height: 590px; }
+    }
   </style>
 </head>
 <body>
@@ -1173,15 +1270,16 @@
 
     <main class="workspace">
       <section class="screen active" id="startScreen">
+        <div class="book-page book-page-left start-page">
         <div class="screen-heading">
-          <h2>Start a Focus Session</h2>
-          <p>Set a goal, choose a timer, and get to work</p>
+          <h2>Begin a new chapter</h2>
+          <p>Set a goal, choose a timer, and get to work.</p>
         </div>
 
         <div class="mb-5">
           <label class="field-label" for="goalInput">
             <span class="material-symbols-rounded" aria-hidden="true">track_changes</span>
-            <span>Your Goal</span>
+            <span>Your goal</span>
           </label>
           <textarea class="textarea textarea-bordered w-full" id="goalInput" placeholder="Finish the project proposal"></textarea>
         </div>
@@ -1203,7 +1301,7 @@
               <input type="radio" name="timerMode" id="countdownMode" value="countdown" aria-label="Countdown Timer">
               <label class="mode-option" for="countdownMode">
                 <span class="material-symbols-rounded">hourglass_top</span>
-                <span>Countdown Timer</span>
+                <span>Countdown</span>
               </label>
             </div>
           </div>
@@ -1215,16 +1313,21 @@
           <span class="mt-2 block text-xs text-base-content/60" id="timerDurationHint">Minutes</span>
         </div>
 
-        <div class="previous-heading">
-          <span class="material-symbols-rounded" aria-hidden="true">replay</span>
-          <span>What should I Do?</span>
-        </div>
-        <div id="previousTasksList"></div>
-
         <button class="btn primary-action w-full" id="startButton" type="button" disabled>
           <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
           <span>Start Session</span>
         </button>
+        <span class="page-number" aria-hidden="true">1</span>
+        </div>
+        <div class="book-page book-page-right tasks-page">
+          <div class="previous-heading">
+            <span class="material-symbols-rounded" aria-hidden="true">replay</span>
+            <span>What should I do?</span>
+          </div>
+          <p class="contents-label">Contents</p>
+          <div id="previousTasksList"></div>
+          <span class="page-number" aria-hidden="true">2</span>
+        </div>
       </section>
 
       <section class="screen" id="timerScreen">
@@ -1484,8 +1587,8 @@
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.className = "btn btn-error btn-outline btn-sm mr-2";
-        deleteButton.textContent = "Delete";
-        deleteButton.setAttribute("aria-label", `Delete previous task: ${session.nextTask || session.goal || "Untitled task"}`);
+        deleteButton.textContent = "×";
+        deleteButton.setAttribute("aria-label", `Delete ${session.nextTask || session.goal || "Untitled task"}`);
         deleteButton.addEventListener("click", () => {
           if (!window.confirm("Delete this previous task?")) return;
 
