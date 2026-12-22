@@ -1163,6 +1163,7 @@
         <div class="mb-5">
           <label class="field-label" for="whatDoneInput">What did you accomplish?</label>
           <textarea class="textarea textarea-bordered w-full" id="whatDoneInput"></textarea>
+          <button class="btn btn-sm mt-2" id="useGoalButton" type="button">Use my session goal</button>
         </div>
 
         <label class="mb-6 flex items-center gap-3">
@@ -1558,6 +1559,13 @@
         whatDoneInput.value.trim().length === 0 ||
         nextTaskInput.value.trim().length === 0;
     }
+
+    document.getElementById("useGoalButton").addEventListener("click", () => {
+      if (!timer) return;
+      whatDoneInput.value = timer.goal;
+      updateSaveButton();
+      whatDoneInput.focus();
+    });
 
     whatDoneInput.addEventListener("input", updateSaveButton);
     nextTaskInput.addEventListener("input", updateSaveButton);
