@@ -1054,11 +1054,77 @@
       background: var(--paper);
       border-color: var(--rule);
     }
+    .app-shell, html[data-theme="dark"] .app-shell {
+      position: relative;
+      display: block;
+      width: calc(100% - 50px);
+    }
+    .sidebar, html[data-theme="dark"] .sidebar { display: contents; }
+    .workspace, html[data-theme="dark"] .workspace { padding: 100px 52px 100px; }
+    .brand, html[data-theme="dark"] .brand {
+      position: absolute;
+      top: 62px;
+      left: 66px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .brand-mark { display: none; }
+    .sidebar-nav {
+      position: absolute;
+      z-index: 1;
+      top: 56px;
+      left: 100%;
+      gap: 8px;
+    }
+    .sidebar-nav .tab, html[data-theme="dark"] .sidebar-nav .tab {
+      width: 44px;
+      height: auto;
+      min-height: 110px;
+      justify-content: center;
+      padding: 16px 10px;
+      border: 0;
+      border-radius: 0 8px 8px 0;
+      color: #2b241a;
+      font-size: 18px;
+      font-weight: 400;
+      writing-mode: vertical-rl;
+    }
+    .sidebar-nav .tab .material-symbols-rounded { display: none; }
+    .sidebar-nav #startNav, html[data-theme="dark"] .sidebar-nav #startNav { background: var(--paper); }
+    .sidebar-nav #historyNav, html[data-theme="dark"] .sidebar-nav #historyNav { background: var(--tab-gold); }
+    .sidebar-nav #sidebarImportExport, html[data-theme="dark"] .sidebar-nav #sidebarImportExport { background: var(--tab-sage); }
+    .sidebar-nav .tab.tab-active, html[data-theme="dark"] .sidebar-nav .tab.tab-active {
+      width: 50px;
+      color: #2b241a;
+      font-weight: 600;
+    }
+    .sidebar-footer {
+      position: absolute;
+      bottom: 56px;
+      left: 66px;
+      justify-content: flex-start;
+    }
+    .sidebar-theme { display: grid; }
     @media (max-width: 799px) {
-      body, html[data-theme="dark"] body { padding: 24px 12px; }
-      .app-shell, html[data-theme="dark"] .app-shell { min-height: 0; }
-      .sidebar, html[data-theme="dark"] .sidebar { min-height: 0; }
-      .workspace, html[data-theme="dark"] .workspace { min-height: 772px; }
+      body, html[data-theme="dark"] body { padding: 80px 12px 24px; }
+      .app-shell, html[data-theme="dark"] .app-shell { width: 100%; min-height: 0; }
+      .workspace, html[data-theme="dark"] .workspace { min-height: 772px; padding: 100px 24px 100px; }
+      .brand { top: 52px; left: 38px; }
+      .sidebar-footer { left: 38px; }
+      .sidebar-nav { top: -50px; left: 0; flex-direction: row; }
+      .sidebar-nav .tab, html[data-theme="dark"] .sidebar-nav .tab,
+      .sidebar-nav .tab.tab-active, html[data-theme="dark"] .sidebar-nav .tab.tab-active {
+        width: auto;
+        height: 50px;
+        min-height: 0;
+        padding: 8px 14px;
+        border-radius: 8px 8px 0 0;
+        writing-mode: horizontal-tb;
+      }
+      .sidebar-nav .tab .nav-text { display: inline; }
     }
   </style>
 </head>
@@ -1075,7 +1141,7 @@
       <nav class="sidebar-nav" aria-label="Main navigation">
         <button class="tab tab-active" id="startNav" type="button">
           <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
-          <span class="nav-text">Start Session</span>
+          <span class="nav-text">Start</span>
         </button>
         <button class="tab" id="historyNav" type="button">
           <span class="material-symbols-rounded" aria-hidden="true">calendar_today</span>
