@@ -1389,6 +1389,25 @@
     .theme-button, html[data-theme="dark"] .theme-button { background: transparent; color: var(--muted); }
     .theme-button.active, html[data-theme="dark"] .theme-button.active { color: var(--ink); }
     html[data-theme="dark"] .delete-modal-box { background: var(--paper); border-color: var(--rule); color: var(--ink); }
+    body .btn, html[data-theme="dark"] body .btn {
+      border-color: var(--rule);
+      background: transparent;
+      color: var(--ink);
+      box-shadow: none;
+    }
+    body .btn.primary-action, html[data-theme="dark"] body .btn.primary-action {
+      border-color: var(--green);
+      background: var(--green) !important;
+      color: var(--cream) !important;
+    }
+    body .btn.primary-action:disabled, html[data-theme="dark"] body .btn.primary-action:disabled { opacity: .5; }
+    body #startButton, html[data-theme="dark"] body #startButton { background: var(--red) !important; }
+    body .completion-actions .delete-session, html[data-theme="dark"] body .completion-actions .delete-session {
+      border-color: var(--red-text);
+      background: transparent;
+      color: var(--red-text);
+    }
+    .start-page { padding-bottom: 125px; }
 
     @media (max-width: 799px) {
       .brand, html[data-theme="dark"] .brand { top: 52px; left: 38px; }
