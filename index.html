@@ -1441,8 +1441,9 @@
       }
 
       .app-shell, html[data-theme="dark"] .app-shell {
-        height: min(860px, calc(100svh - clamp(12px, 3vh, 40px) - clamp(12px, 3vh, 40px)));
+        height: 860px;
         min-height: 0;
+        zoom: var(--book-scale, 1);
       }
 
       .workspace, html[data-theme="dark"] .workspace,
@@ -1452,7 +1453,7 @@
 
       .workspace {
         height: 100%;
-        overflow: auto;
+        overflow: visible;
       }
 
       .workspace #startScreen.active,
@@ -1462,15 +1463,14 @@
 
       .book-page {
         height: 100%;
-        min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
+        min-height: 772px;
+        overflow: visible;
       }
 
       .workspace #timerScreen {
         height: 100%;
-        min-height: 0;
-        overflow-y: auto;
+        min-height: 772px;
+        overflow: visible;
       }
     }
   </style>
@@ -2373,6 +2373,26 @@
       URL.revokeObjectURL(url);
     });
 
+    function fitBookToViewport() {
+      const appShell = document.querySelector(".app-shell");
+      if (window.innerWidth < 800) {
+        appShell.style.removeProperty("--book-scale");
+        return;
+      }
+
+      appShell.style.removeProperty("--book-scale");
+      const shellBounds = appShell.getBoundingClientRect();
+      const navigationBounds = document.querySelector(".sidebar-nav").getBoundingClientRect();
+      const bookWidth = Math.max(shellBounds.width, navigationBounds.right - shellBounds.left);
+      const verticalPadding = Math.min(40, Math.max(12, window.innerHeight * 0.03));
+      const widthScale = (window.innerWidth - 48) / bookWidth;
+      const heightScale = (window.innerHeight - verticalPadding * 2) / 860;
+
+      appShell.style.setProperty("--book-scale", String(Math.max(0.01, Math.min(1, widthScale, heightScale))));
+    }
+
+    window.addEventListener("resize", fitBookToViewport, { passive: true });
+    fitBookToViewport();
     updateFirstTask();
 
     if (timer) {
