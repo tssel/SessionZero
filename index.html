@@ -1223,6 +1223,53 @@
       .start-page .screen-heading h2 { font-size: 38px; }
       #previousTasksList { max-height: 590px; }
     }
+
+    /* The timer is a single, bookmarked page. */
+    .app-shell:has(#timerScreen.active), html[data-theme="dark"] .app-shell:has(#timerScreen.active) { max-width: 668px; }
+    .workspace:has(#timerScreen.active), html[data-theme="dark"] .workspace:has(#timerScreen.active) { padding: 0; }
+    .workspace #timerScreen {
+      position: relative;
+      max-width: 640px;
+      min-height: 772px;
+      margin: 0 auto;
+      padding: 130px 48px 120px;
+    }
+    .timer-ribbon {
+      position: absolute;
+      top: 0;
+      right: 56px;
+      width: 34px;
+      height: 130px;
+      background: var(--red);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+    }
+    .now-reading { margin: 0 0 26px; color: var(--muted); font-size: 18px; font-style: italic; }
+    #timerGoal, html[data-theme="dark"] #timerGoal { margin-bottom: 36px; color: var(--ink); font-size: 36px; font-weight: 600; overflow-wrap: anywhere; }
+    #clock, html[data-theme="dark"] #clock { margin-bottom: 24px; color: var(--ink); font-size: 112px; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    #timerScreen > .text-base-content\/60 { color: var(--muted); font-size: 18px; font-style: italic; }
+    .timer-controls { grid-template-columns: 1fr .85fr 1fr; }
+    .timer-controls .btn, html[data-theme="dark"] .timer-controls .btn {
+      height: 56px;
+      border: 1px solid var(--muted);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 19px;
+    }
+    .timer-controls .material-symbols-rounded { display: none; }
+    #pauseButton, html[data-theme="dark"] #pauseButton { background: var(--green) !important; color: var(--cream) !important; }
+    #endButton, html[data-theme="dark"] #endButton { border-color: var(--red); color: var(--red); }
+    #timerProgress { border-radius: 0; color: var(--red); accent-color: var(--red); }
+    #timerProgress::-webkit-progress-bar { border-radius: 0; background: var(--rule); }
+    #timerProgress::-webkit-progress-value { border-radius: 0; background: var(--red); }
+    #timerProgress::-moz-progress-bar { border-radius: 0; background: var(--red); }
+    .timer-page-number { position: absolute; bottom: 32px; left: 50%; color: var(--muted); font-size: 16px; }
+    @media (max-width: 799px) {
+      .workspace #timerScreen { padding: 130px 24px 120px; }
+      #clock, html[data-theme="dark"] #clock { font-size: 64px; }
+      .timer-controls { grid-template-columns: 1fr 1fr; }
+      #endButton { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -1331,6 +1378,8 @@
       </section>
 
       <section class="screen" id="timerScreen">
+        <span class="timer-ribbon" aria-hidden="true"></span>
+        <p class="now-reading">Now reading</p>
         <p id="timerGoal"></p>
         <p id="clock" aria-live="polite">00:00:00</p>
         <p class="mb-7 text-sm text-base-content/60">Elapsed Time</p>
@@ -1354,8 +1403,9 @@
           value="0"
           max="100"
           aria-label="Session progress"
-          style="--progress-color: var(--green);"
+          style="--progress-color: var(--red);"
         ></progress>
+        <span class="timer-page-number" aria-hidden="true">3</span>
       </section>
 
       <section class="screen" id="endScreen">
