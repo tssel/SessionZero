@@ -1057,7 +1057,7 @@
     .app-shell, html[data-theme="dark"] .app-shell {
       position: relative;
       display: block;
-      width: calc(100% - 50px);
+      width: calc(100% - 60px);
     }
     .sidebar, html[data-theme="dark"] .sidebar { display: contents; }
     .workspace, html[data-theme="dark"] .workspace { padding: 100px 52px 100px; }
@@ -1389,6 +1389,28 @@
     .theme-button, html[data-theme="dark"] .theme-button { background: transparent; color: var(--muted); }
     .theme-button.active, html[data-theme="dark"] .theme-button.active { color: var(--ink); }
     html[data-theme="dark"] .delete-modal-box { background: var(--paper); border-color: var(--rule); color: var(--ink); }
+
+    @media (max-width: 799px) {
+      .brand, html[data-theme="dark"] .brand { top: 52px; left: 38px; }
+      body input, body textarea, body select { font-size: 16px; }
+      .app-shell:has(#startScreen.active), .app-shell:has(#historyScreen.active),
+      html[data-theme="dark"] .app-shell:has(#startScreen.active), html[data-theme="dark"] .app-shell:has(#historyScreen.active) { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .workspace:has(#startScreen.active), .workspace:has(#historyScreen.active),
+      .workspace #startScreen.active, .workspace #historyScreen.active { display: contents; }
+      .start-page, .history-calendar-page { grid-area: 1 / 1; padding-bottom: 110px; background: var(--paper); }
+      .tasks-page, .history-entries-page { grid-area: 2 / 1; background: var(--paper); }
+      .app-shell:has(#startScreen.active) .sidebar-footer,
+      .app-shell:has(#historyScreen.active) .sidebar-footer {
+        position: relative;
+        grid-area: 1 / 1;
+        align-self: end;
+        justify-self: start;
+        bottom: auto;
+        left: auto;
+        margin: 0 0 35px 24px;
+      }
+      .sidebar-nav .tab.tab-active, html[data-theme="dark"] .sidebar-nav .tab.tab-active { padding-inline: 17px; }
+    }
   </style>
 </head>
 <body>
