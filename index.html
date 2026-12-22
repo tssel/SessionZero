@@ -944,94 +944,6 @@
       box-shadow: none;
     }
 
-    @media (max-width: 760px) {
-      .app-shell {
-        display: block;
-        width: 100%;
-        min-height: 100vh;
-        margin: 0;
-        border: 0;
-        border-radius: 0;
-      }
-
-      .sidebar {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        min-height: auto;
-        height: 68px;
-        flex-direction: row;
-        align-items: center;
-        padding: 10px 16px;
-        border-right: 0;
-        border-bottom: 1px solid #EDF0EE;
-      }
-
-      .brand {
-        margin: 0 auto 0 0;
-      }
-
-      .brand-mark {
-        width: 34px;
-        height: 34px;
-      }
-
-      .sidebar-nav {
-        flex-direction: row;
-      }
-
-      .sidebar-nav .tab {
-        width: 42px;
-        height: 42px;
-        justify-content: center;
-        padding: 0;
-        font-size: 0;
-      }
-
-      .sidebar-nav .tab .nav-text {
-        display: none;
-      }
-
-      .sidebar-theme {
-        display: none;
-      }
-
-      .sidebar-footer {
-        margin-top: 0;
-        margin-left: 8px;
-      }
-
-      .workspace {
-        min-height: calc(100vh - 68px);
-        padding: 28px 20px 40px;
-      }
-
-      .screen-heading h2 {
-        font-size: 24px;
-      }
-
-      #clock {
-        font-size: 64px;
-      }
-
-      .timer-controls {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      #endButton {
-        grid-column: 1 / -1;
-      }
-
-      .history-header {
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .history-actions {
-        flex-direction: column;
-      }
-    }
-
     /* The book's cover and paper are shared by every screen. */
     body, html[data-theme="dark"] body {
       padding: 40px 24px;
@@ -1108,25 +1020,6 @@
       justify-content: flex-start;
     }
     .sidebar-theme { display: grid; }
-    @media (max-width: 799px) {
-      body, html[data-theme="dark"] body { padding: 80px 12px 24px; }
-      .app-shell, html[data-theme="dark"] .app-shell { width: 100%; min-height: 0; }
-      .workspace, html[data-theme="dark"] .workspace { min-height: 772px; padding: 100px 24px 100px; }
-      .brand { top: 52px; left: 38px; }
-      .sidebar-footer { left: 38px; }
-      .sidebar-nav { top: -50px; left: 0; flex-direction: row; }
-      .sidebar-nav .tab, html[data-theme="dark"] .sidebar-nav .tab,
-      .sidebar-nav .tab.tab-active, html[data-theme="dark"] .sidebar-nav .tab.tab-active {
-        width: auto;
-        height: 50px;
-        min-height: 0;
-        padding: 8px 14px;
-        border-radius: 8px 8px 0 0;
-        writing-mode: horizontal-tb;
-      }
-      .sidebar-nav .tab .nav-text { display: inline; }
-    }
-
     /* Start spread */
     .workspace:has(#startScreen.active), html[data-theme="dark"] .workspace:has(#startScreen.active) { padding: 0; }
     .workspace #startScreen.active { display: flex; max-width: none; }
@@ -1214,16 +1107,6 @@
       font-size: 28px;
       box-shadow: none;
     }
-    @media (max-width: 799px) {
-      .workspace #startScreen.active { display: block; }
-      .book-page { min-height: 0; padding: 48px 24px 80px; }
-      .start-page { min-height: 680px; padding-top: 92px; }
-      .book-page-left { border-right: 0; border-bottom: 1px solid var(--rule); }
-      .page-number { right: 24px; bottom: 35px; }
-      .start-page .screen-heading h2 { font-size: 38px; }
-      #previousTasksList { max-height: 590px; }
-    }
-
     /* The timer is a single, bookmarked page. */
     .app-shell:has(#timerScreen.active), html[data-theme="dark"] .app-shell:has(#timerScreen.active) { max-width: 668px; }
     .workspace:has(#timerScreen.active), html[data-theme="dark"] .workspace:has(#timerScreen.active) { padding: 0; }
@@ -1264,14 +1147,6 @@
     #timerProgress::-webkit-progress-value { border-radius: 0; background: var(--red); }
     #timerProgress::-moz-progress-bar { border-radius: 0; background: var(--red); }
     .timer-page-number { position: absolute; bottom: 32px; left: 50%; color: var(--muted); font-size: 16px; }
-    @media (max-width: 799px) {
-      .workspace #timerScreen { padding: 130px 24px 120px; }
-      .timer-page-number { left: auto; right: 24px; }
-      #clock, html[data-theme="dark"] #clock { font-size: 64px; }
-      .timer-controls { grid-template-columns: 1fr 1fr; }
-      #endButton { grid-column: 1 / -1; }
-    }
-
     /* Diary, calendar, and archive pages. */
     .workspace:has(#historyScreen.active), html[data-theme="dark"] .workspace:has(#historyScreen.active) { padding: 0; }
     .workspace #historyScreen.active { display: flex; max-width: none; }
@@ -1325,11 +1200,6 @@
     }
     #endScreen .textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
     #endScreen .btn, #importExportScreen .btn { font-size: 18px; }
-    @media (max-width: 799px) {
-      .workspace #historyScreen.active { display: block; }
-      .history-calendar-page { min-height: 680px; padding-top: 92px; }
-    }
-
     /* The same ink and paper palette follows the existing theme switcher. */
     :root {
       --red-text: var(--red);
@@ -1410,72 +1280,42 @@
     }
     .start-page { padding-bottom: 125px; }
 
-    @media (max-width: 799px) {
-      .brand, html[data-theme="dark"] .brand { top: 52px; left: 38px; }
-      body input, body textarea, body select { font-size: 16px; }
-      .app-shell:has(#startScreen.active), .app-shell:has(#historyScreen.active),
-      html[data-theme="dark"] .app-shell:has(#startScreen.active), html[data-theme="dark"] .app-shell:has(#historyScreen.active) { display: grid; grid-template-columns: minmax(0, 1fr); }
-      .workspace:has(#startScreen.active), .workspace:has(#historyScreen.active),
-      .workspace #startScreen.active, .workspace #historyScreen.active { display: contents; }
-      .start-page, .history-calendar-page { grid-area: 1 / 1; padding-bottom: 110px; background: var(--paper); }
-      .tasks-page, .history-entries-page { grid-area: 2 / 1; background: var(--paper); }
-      .app-shell:has(#startScreen.active) .sidebar-footer,
-      .app-shell:has(#historyScreen.active) .sidebar-footer {
-        position: relative;
-        grid-area: 1 / 1;
-        align-self: end;
-        justify-self: start;
-        bottom: auto;
-        left: auto;
-        margin: 0 0 35px 24px;
-      }
-      .sidebar-nav .tab.tab-active, html[data-theme="dark"] .sidebar-nav .tab.tab-active { padding-inline: 17px; }
+    /* Scale the complete desktop book, including its protruding tabs. */
+    html, body { overflow: hidden; }
+    body, html[data-theme="dark"] body { padding: 0; }
+    .book-container {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1166px;
+      height: 860px;
+      padding-right: 50px;
+      transform: translate(-50%, -50%) scale(var(--book-scale, 1));
+      transform-origin: center;
     }
-
-    @media (min-width: 800px) {
-      body, html[data-theme="dark"] body {
-        display: grid;
-        place-items: center;
-        min-height: 100svh;
-        padding-block: clamp(12px, 3vh, 40px);
-      }
-
-      .app-shell, html[data-theme="dark"] .app-shell {
-        height: 860px;
-        min-height: 0;
-        zoom: var(--book-scale, 1);
-      }
-
-      .workspace, html[data-theme="dark"] .workspace,
-      .sidebar, html[data-theme="dark"] .sidebar {
-        min-height: 0;
-      }
-
-      .workspace {
-        height: 100%;
-        overflow: visible;
-      }
-
-      .workspace #startScreen.active,
-      .workspace #historyScreen.active {
-        height: 100%;
-      }
-
-      .book-page {
-        height: 100%;
-        min-height: 772px;
-        overflow: visible;
-      }
-
-      .workspace #timerScreen {
-        height: 100%;
-        min-height: 772px;
-        overflow: visible;
-      }
+    .book-container:has(#timerScreen.active),
+    .book-container:has(#endScreen.active),
+    .book-container:has(#importExportScreen.active) { width: 718px; }
+    .app-shell, html[data-theme="dark"] .app-shell {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
     }
+    .app-shell:has(#timerScreen.active), html[data-theme="dark"] .app-shell:has(#timerScreen.active),
+    .app-shell:has(#endScreen.active), .app-shell:has(#importExportScreen.active) { max-width: none; }
+    .workspace, html[data-theme="dark"] .workspace,
+    .sidebar, html[data-theme="dark"] .sidebar { min-height: 0; }
+    .workspace { height: 100%; overflow: visible; }
+    .workspace #startScreen.active, .workspace #historyScreen.active { height: 100%; }
+    .book-page { height: 100%; min-height: 772px; overflow: visible; }
+    .workspace #timerScreen { height: 100%; min-height: 772px; overflow: visible; }
+    #historyList { max-height: 650px; overflow-y: auto; }
   </style>
 </head>
 <body>
+  <div class="book-container">
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
@@ -1697,6 +1537,7 @@
       </section>
     </main>
   </div>
+  </div>
 
   <dialog class="modal" id="deleteSessionModal">
     <div class="modal-box delete-modal-box">
@@ -1795,6 +1636,7 @@
       document.getElementById("startNav").classList.toggle("tab-active", name === "start");
       document.getElementById("historyNav").classList.toggle("tab-active", name === "history");
       document.getElementById("sidebarImportExport").classList.toggle("tab-active", name === "importExport");
+      fitBookToViewport();
 
       if (name !== "timer") {
         document.title = "SessionZero";
@@ -2374,21 +2216,12 @@
     });
 
     function fitBookToViewport() {
-      const appShell = document.querySelector(".app-shell");
-      if (window.innerWidth < 800) {
-        appShell.style.removeProperty("--book-scale");
-        return;
-      }
-
-      appShell.style.removeProperty("--book-scale");
-      const shellBounds = appShell.getBoundingClientRect();
-      const navigationBounds = document.querySelector(".sidebar-nav").getBoundingClientRect();
-      const bookWidth = Math.max(shellBounds.width, navigationBounds.right - shellBounds.left);
-      const verticalPadding = Math.min(40, Math.max(12, window.innerHeight * 0.03));
-      const widthScale = (window.innerWidth - 48) / bookWidth;
-      const heightScale = (window.innerHeight - verticalPadding * 2) / 860;
-
-      appShell.style.setProperty("--book-scale", String(Math.max(0.01, Math.min(1, widthScale, heightScale))));
+      const book = document.querySelector(".book-container");
+      const scale = Math.min(
+        window.innerWidth * 0.97 / book.offsetWidth,
+        window.innerHeight * 0.94 / book.offsetHeight
+      );
+      book.style.setProperty("--book-scale", String(scale));
     }
 
     window.addEventListener("resize", fitBookToViewport, { passive: true });
