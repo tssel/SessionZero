@@ -1328,6 +1328,67 @@
       .workspace #historyScreen.active { display: block; }
       .history-calendar-page { min-height: 680px; padding-top: 92px; }
     }
+
+    /* The same ink and paper palette follows the existing theme switcher. */
+    :root {
+      --red-text: var(--red);
+      --tab-start: var(--paper);
+      --tab-ink: #2b241a;
+    }
+    html[data-theme="dark"] {
+      --desk: #121714;
+      --cover: #2c4233;
+      --paper: #29251e;
+      --ink: #eee5cf;
+      --muted: #b8aa8a;
+      --rule: #4d4535;
+      --red-text: #e08a7f;
+      --tab-start: #f6efdc;
+    }
+    .sidebar-nav .tab, html[data-theme="dark"] .sidebar-nav .tab,
+    .sidebar-nav .tab.tab-active, html[data-theme="dark"] .sidebar-nav .tab.tab-active { color: var(--tab-ink); }
+    .sidebar-nav #startNav, html[data-theme="dark"] .sidebar-nav #startNav { background: var(--tab-start); }
+    html[data-theme="dark"] body { color: var(--ink); }
+    html[data-theme="dark"] .brand,
+    html[data-theme="dark"] .screen-heading p,
+    html[data-theme="dark"] .complete-heading p,
+    html[data-theme="dark"] .text-base-content\/60,
+    html[data-theme="dark"] .text-base-content\/70 { color: var(--muted); }
+    html[data-theme="dark"] .screen-heading h2,
+    html[data-theme="dark"] .field-label,
+    html[data-theme="dark"] .previous-heading,
+    html[data-theme="dark"] .complete-heading h2,
+    html[data-theme="dark"] .history-title,
+    html[data-theme="dark"] #monthTitle,
+    html[data-theme="dark"] #calendar,
+    html[data-theme="dark"] #calendar div,
+    html[data-theme="dark"] #historyList,
+    html[data-theme="dark"] #historyList h3,
+    html[data-theme="dark"] #historyList article,
+    html[data-theme="dark"] #historyList p { color: var(--ink); }
+    html[data-theme="dark"] body .input,
+    html[data-theme="dark"] body .textarea,
+    html[data-theme="dark"] body .select { color: var(--ink); border-color: var(--rule); background-color: var(--paper); }
+    html[data-theme="dark"] body .input::placeholder,
+    html[data-theme="dark"] body .textarea::placeholder { color: var(--muted); }
+    html[data-theme="dark"] body #goalInput,
+    html[data-theme="dark"] body #endScreen .textarea { background-color: transparent; }
+    html[data-theme="dark"] #historyList .card > p:first-child { color: var(--muted); }
+    body #previousTasksList .btn, html[data-theme="dark"] body #previousTasksList .btn,
+    #endButton, html[data-theme="dark"] #endButton { color: var(--red-text); }
+    #endButton, html[data-theme="dark"] #endButton { border-color: var(--red-text); }
+    #calendar .btn:has(.calendar-minutes), html[data-theme="dark"] #calendar .btn:has(.calendar-minutes) { border-color: var(--red-text); color: var(--red-text) !important; }
+    html[data-theme="dark"] #timerProgress::-webkit-progress-bar { background: var(--rule); }
+    html[data-theme="dark"] #timerProgress::-moz-progress-bar { background: var(--red); }
+    .sidebar-theme, html[data-theme="dark"] .sidebar-theme,
+    .nsdr-button, html[data-theme="dark"] .nsdr-button {
+      background: transparent;
+      border-color: var(--rule);
+      color: var(--muted);
+    }
+    .theme-button, html[data-theme="dark"] .theme-button { background: transparent; color: var(--muted); }
+    .theme-button.active, html[data-theme="dark"] .theme-button.active { color: var(--ink); }
+    html[data-theme="dark"] .delete-modal-box { background: var(--paper); border-color: var(--rule); color: var(--ink); }
   </style>
 </head>
 <body>
