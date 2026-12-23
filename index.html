@@ -79,9 +79,14 @@
     }
 
     .card,
-    .textarea,
+    .textarea:where(:not(#goalInput)),
     .session-card {
       background: var(--app-surface);
+    }
+
+    .card,
+    .textarea,
+    .session-card {
       border-color: var(--app-border);
     }
 
@@ -182,9 +187,13 @@
     }
 
     body .input,
+    body .textarea:where(:not(#goalInput)) {
+      background: var(--app-surface);
+    }
+
+    body .input,
     body .textarea {
       color: var(--app-text);
-      background: var(--app-surface);
       border-color: var(--app-border);
     }
 
@@ -436,13 +445,18 @@
     }
 
     body .input,
+    body .textarea:where(:not(#goalInput)),
+    body .select {
+      background: #FFFFFF;
+    }
+
+    body .input,
     body .textarea,
     body .select {
       height: auto;
       min-height: 46px;
       border: 1px solid #DFE5E1;
       border-radius: 8px;
-      background: #FFFFFF;
       box-shadow: none;
       color: var(--ink);
     }
@@ -778,7 +792,7 @@
     }
 
     html[data-theme="dark"] body .input,
-    html[data-theme="dark"] body .textarea,
+    html[data-theme="dark"] body .textarea:where(:not(#goalInput)),
     html[data-theme="dark"] body .select,
     html[data-theme="dark"] .mode-option,
     html[data-theme="dark"] .timer-controls .btn,
@@ -788,6 +802,18 @@
     html[data-theme="dark"] .nsdr-button,
     html[data-theme="dark"] .theme-button {
       background: #252B27;
+    }
+
+    html[data-theme="dark"] body .input,
+    html[data-theme="dark"] body .textarea,
+    html[data-theme="dark"] body .select,
+    html[data-theme="dark"] .mode-option,
+    html[data-theme="dark"] .timer-controls .btn,
+    html[data-theme="dark"] .history-actions .btn,
+    html[data-theme="dark"] .delete-modal-box,
+    html[data-theme="dark"] .sidebar-theme,
+    html[data-theme="dark"] .nsdr-button,
+    html[data-theme="dark"] .theme-button {
       border-color: #3A423C;
       color: #EDF2EE;
     }
@@ -1051,11 +1077,9 @@
       padding: 0;
       border: 0;
       border-radius: 0;
-      background: repeating-linear-gradient(transparent 0 39px, var(--rule) 39px 40px);
       color: var(--ink);
       font-size: 24px;
       font-style: italic;
-      line-height: 40px;
     }
     #goalInput:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
     .mode-option, html[data-theme="dark"] .mode-option {
@@ -1242,11 +1266,13 @@
     html[data-theme="dark"] #historyList article,
     html[data-theme="dark"] #historyList p { color: var(--ink); }
     html[data-theme="dark"] body .input,
+    html[data-theme="dark"] body .textarea:where(:not(#goalInput)),
+    html[data-theme="dark"] body .select { background-color: var(--paper); }
+    html[data-theme="dark"] body .input,
     html[data-theme="dark"] body .textarea,
-    html[data-theme="dark"] body .select { color: var(--ink); border-color: var(--rule); background-color: var(--paper); }
+    html[data-theme="dark"] body .select { color: var(--ink); border-color: var(--rule); }
     html[data-theme="dark"] body .input::placeholder,
     html[data-theme="dark"] body .textarea::placeholder { color: var(--muted); }
-    html[data-theme="dark"] body #goalInput,
     html[data-theme="dark"] body #endScreen .textarea { background-color: transparent; }
     html[data-theme="dark"] #historyList .card > p:first-child { color: var(--muted); }
     body #previousTasksList .btn, html[data-theme="dark"] body #previousTasksList .btn,
@@ -1335,6 +1361,18 @@
       border-color: var(--red-text);
       background: transparent;
       color: var(--red-text);
+    }
+
+    #goalInput {
+      line-height: 32px;
+      padding-top: 0;
+      padding-bottom: 0;
+      border: 0;
+      background-color: transparent;
+      background-image: linear-gradient(to bottom, transparent 30.5px, var(--rule) 30.5px);
+      background-size: 100% 32px;
+      background-repeat: repeat;
+      background-attachment: local;
     }
   </style>
 </head>
