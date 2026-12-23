@@ -1724,17 +1724,28 @@
       renderPreviousTasks();
     }
 
+    function syncNextTask(sessions) {
+      const latestSession = [...sessions].reverse().find(item => !item.hiddenFromTasks && item.nextTask);
+      if (latestSession) {
+        localStorage.setItem(NEXT_TASK_KEY, latestSession.nextTask);
+      } else {
+        localStorage.removeItem(NEXT_TASK_KEY);
+      }
+    }
+
     function renderPreviousTasks() {
       const list = document.getElementById("previousTasksList");
       const sessions = getSessions();
+      const tasks = sessions.map((session, index) => ({ session, index }))
+        .filter(item => !item.session.hiddenFromTasks).reverse();
       list.innerHTML = "";
 
-      if (!sessions.length) {
+      if (!tasks.length) {
         list.innerHTML = '<p class="text-base-content/60">No previous tasks yet</p>';
         return;
       }
 
-      [...sessions].reverse().forEach((session, reverseIndex) => {
+      tasks.forEach(({ session, index }) => {
         const row = document.createElement("div");
         row.className = "card mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-center border border-base-300 bg-base-100";
 
@@ -1763,21 +1774,11 @@
         deleteButton.type = "button";
         deleteButton.className = "btn btn-error btn-outline btn-sm mr-2";
         deleteButton.textContent = "×";
-        deleteButton.setAttribute("aria-label", `Delete ${session.nextTask || session.goal || "Untitled task"}`);
-        deleteButton.addEventListener("click", async () => {
-          if (!await showAppDialog("Delete this previous task?", { cancel: "Keep", confirm: "Delete" })) return;
-
-          const originalIndex = sessions.length - 1 - reverseIndex;
-          sessions.splice(originalIndex, 1);
+        deleteButton.setAttribute("aria-label", `Remove ${session.nextTask || session.goal || "Untitled task"} from suggestions`);
+        deleteButton.addEventListener("click", () => {
+          sessions[index].hiddenFromTasks = true;
           saveSessions(sessions);
-
-          const latestSession = [...sessions].reverse().find(item => item.nextTask);
-          if (latestSession) {
-            localStorage.setItem(NEXT_TASK_KEY, latestSession.nextTask);
-          } else {
-            localStorage.removeItem(NEXT_TASK_KEY);
-          }
-
+          syncNextTask(sessions);
           updateFirstTask();
           const nextButton = list.querySelector("button");
           (nextButton || goalInput).focus();
@@ -2352,12 +2353,7 @@
         if (!await showAppDialog("Replace all existing sessions with this import?", { cancel: "Keep", confirm: "Replace" })) return;
 
         saveSessions(parsed);
-        const latestSession = [...parsed].reverse().find(session => session.nextTask);
-        if (latestSession) {
-          localStorage.setItem(NEXT_TASK_KEY, latestSession.nextTask);
-        } else {
-          localStorage.removeItem(NEXT_TASK_KEY);
-        }
+        syncNextTask(parsed);
         updateFirstTask();
         selectedDate = null;
         renderCalendar();
