@@ -1369,7 +1369,9 @@
       padding-bottom: 0;
       border: 0;
       background-color: transparent;
-      background-image: linear-gradient(to bottom, transparent 30.5px, var(--rule) 30.5px);
+      background-image: linear-gradient(to bottom,
+        transparent calc(32px - max(1.5px, 1px / var(--book-scale, 1))),
+        var(--rule) 0);
       background-size: 100% 32px;
       background-repeat: repeat;
       background-attachment: local;
@@ -2453,6 +2455,7 @@
         window.innerWidth * 0.97 / book.offsetWidth,
         window.innerHeight * 0.94 / book.offsetHeight
       );
+      document.documentElement.style.setProperty("--book-scale", scale);
       book.style.setProperty("--book-scale", String(scale));
     }
 
