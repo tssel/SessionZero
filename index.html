@@ -1061,7 +1061,6 @@
       box-shadow: inset -28px 0 32px -24px rgba(70, 50, 20, .35);
     }
     .book-page-right { box-shadow: inset 28px 0 32px -24px rgba(70, 50, 20, .3); }
-    .page-number { position: absolute; right: 52px; bottom: 45px; color: var(--muted); font-size: 16px; }
     .start-page { padding-top: 92px; }
     .start-page .screen-heading { margin-bottom: 32px; }
     .start-page .screen-heading h2 { font-size: 46px; font-weight: 600; letter-spacing: 0; }
@@ -1171,7 +1170,6 @@
     #timerProgress::-webkit-progress-bar { border-radius: 0; background: var(--rule); }
     #timerProgress::-webkit-progress-value { border-radius: 0; background: var(--red); }
     #timerProgress::-moz-progress-bar { border-radius: 0; background: var(--red); }
-    .timer-page-number { position: absolute; bottom: 32px; left: 50%; color: var(--muted); font-size: 16px; }
     /* Diary, calendar, and archive pages. */
     .workspace:has(#historyScreen.active), html[data-theme="dark"] .workspace:has(#historyScreen.active) { padding: 0; }
     .workspace #historyScreen.active { display: flex; max-width: none; }
@@ -1212,7 +1210,6 @@
     .workspace { position: relative; }
     .brand, .sidebar-footer { z-index: 1; }
     .workspace #endScreen, .workspace #importExportScreen { max-width: 100%; }
-    .single-page-number { position: absolute; right: 52px; bottom: 32px; color: var(--muted); font-size: 16px; }
     .complete-heading h2, #importExportScreen .screen-heading h2 { font-size: 36px; font-weight: 600; }
     .complete-heading p, #importExportScreen .screen-heading p { color: var(--muted); font-size: 19px; font-style: italic; }
     #endScreen .field-label { font-size: 20px; }
@@ -1471,7 +1468,6 @@
           <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
           <span>Start Session</span>
         </button>
-        <span class="page-number" aria-hidden="true">1</span>
         </div>
         <div class="book-page book-page-right tasks-page">
           <div class="previous-heading">
@@ -1480,7 +1476,6 @@
           </div>
           <p class="contents-label">Contents</p>
           <div id="previousTasksList"></div>
-          <span class="page-number" aria-hidden="true">2</span>
         </div>
       </section>
 
@@ -1512,7 +1507,6 @@
           aria-label="Session progress"
           style="--progress-color: var(--red);"
         ></progress>
-        <span class="timer-page-number" aria-hidden="true">3</span>
       </section>
 
       <section class="screen" id="endScreen">
@@ -1550,7 +1544,6 @@
             <span>Delete</span>
           </button>
         </div>
-        <span class="single-page-number" aria-hidden="true">6</span>
       </section>
 
       <section class="screen" id="historyScreen">
@@ -1572,12 +1565,10 @@
           </button>
         </div>
         <div class="mb-6 grid grid-cols-7" id="calendar"></div>
-        <span class="page-number" aria-hidden="true">4</span>
         </div>
         <div class="book-page book-page-right history-entries-page">
           <div class="mb-5" id="historyList"></div>
           <button class="nsdr-button" id="copyDayButton" type="button" aria-live="polite" disabled>Copy as text</button>
-          <span class="page-number" aria-hidden="true">5</span>
         </div>
       </section>
 
@@ -1598,7 +1589,6 @@
           </button>
         </div>
         <input id="importFileInput" type="file" accept="application/json,.json" hidden>
-        <span class="single-page-number" aria-hidden="true">7</span>
       </section>
     </main>
   </div>
