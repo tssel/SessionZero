@@ -16,7 +16,7 @@ Then visit `http://localhost:4173`.
 
 - Set a goal before starting a session
 - Start, pause, resume, and end a timer
-- Record what you did, your next task, and whether something was finished
+- Record what you did and your next task
 - View past tasks on the Start screen
 - Browse sessions in a monthly calendar
 - See total minutes and session details by day

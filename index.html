@@ -173,10 +173,6 @@
       color: var(--app-text);
     }
 
-    .success-text {
-      color: var(--app-success);
-    }
-
     .btn,
     .input,
     .textarea,
@@ -1524,11 +1520,6 @@
           <button class="btn btn-sm mt-2" id="useGoalButton" type="button">Use my session goal</button>
         </div>
 
-        <label class="mb-6 flex items-center gap-3">
-          <input class="checkbox checkbox-primary" type="checkbox" id="finishedInput">
-          <span>Mark this session as finished</span>
-        </label>
-
         <div class="mb-6">
           <label class="field-label" for="nextTaskInput">What's the next task?</label>
           <textarea class="textarea textarea-bordered w-full" id="nextTaskInput"></textarea>
@@ -1674,7 +1665,6 @@
     const pauseButton = document.getElementById("pauseButton");
     const whatDoneInput = document.getElementById("whatDoneInput");
     const nextTaskInput = document.getElementById("nextTaskInput");
-    const finishedInput = document.getElementById("finishedInput");
     const saveButton = document.getElementById("saveButton");
     const deleteSessionButton = document.getElementById("deleteSessionButton");
     const stopwatchMode = document.getElementById("stopwatchMode");
@@ -1705,13 +1695,24 @@
       }
     }
 
+    function omitFinished(session) {
+      if (!session || typeof session !== "object" || !("finished" in session)) return session;
+      const { finished, ...cleanSession } = session;
+      return cleanSession;
+    }
+
     function getSessions() {
       const sessions = readJSON(SESSIONS_KEY, []);
-      return Array.isArray(sessions) ? sessions : [];
+      if (!Array.isArray(sessions)) return [];
+      const cleanSessions = sessions.map(omitFinished);
+      if (cleanSessions.some((session, index) => session !== sessions[index])) {
+        localStorage.setItem(SESSIONS_KEY, JSON.stringify(cleanSessions));
+      }
+      return cleanSessions;
     }
 
     function saveSessions(sessions) {
-      localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+      localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions.map(omitFinished)));
     }
 
     function saveTimer() {
@@ -1995,7 +1996,6 @@
       saveTimer();
       whatDoneInput.value = "";
       nextTaskInput.value = "";
-      finishedInput.checked = false;
       saveButton.disabled = true;
       showScreen("end");
     });
@@ -2030,7 +2030,6 @@
       goalInput.value = "";
       whatDoneInput.value = "";
       nextTaskInput.value = "";
-      finishedInput.checked = false;
       startButton.disabled = true;
       document.getElementById("deleteSessionModal").close();
       updateFirstTask();
@@ -2057,8 +2056,7 @@
         minutes: elapsedMinutes,
         goal: timer.goal,
         whatDid: whatDone,
-        nextTask,
-        finished: finishedInput.checked
+        nextTask
       });
       saveSessions(sessions);
       localStorage.setItem(NEXT_TASK_KEY, nextTask);
@@ -2270,12 +2268,8 @@
       sessions.forEach(({ session, index }, rowIndex) => {
         const card = document.createElement("article");
         card.className = "card mb-3 border border-base-300 bg-base-100 p-4";
-        const finishedText = session.finished
-          ? '<span class="success-text">Finished: yes</span>'
-          : "Finished: no";
         card.innerHTML =
-          '<p class="mb-2 text-xs text-base-content/60">' + Number(session.minutes) + " minutes - " +
-          finishedText + "</p>" +
+          '<p class="mb-2 text-xs text-base-content/60">' + Number(session.minutes) + " minutes</p>" +
           '<p class="mb-2 leading-relaxed"><strong>Goal:</strong> ' + escapeHTML(session.goal) + "</p>" +
           '<p class="leading-relaxed"><strong>What I did:</strong> ' + escapeHTML(session.whatDid) + "</p>";
         const deleteButton = document.createElement("button");
@@ -2321,7 +2315,6 @@
         "Session " + (index + 1) + " (" + formatMinutes(Number(session.minutes) || 0) + ")",
         "Goal: " + (session.goal ?? ""),
         "What I did: " + (session.whatDid ?? ""),
-        "Finished: " + (session.finished ? "Yes" : "No"),
         "Next task: " + (session.nextTask ?? "")
       ].join("\n"));
       return [heading + "\nTotal time: " + formatMinutes(total), ...entries].join("\n\n");
