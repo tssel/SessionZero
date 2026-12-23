@@ -1739,7 +1739,9 @@
 
       if (timer.mode === "countdown") {
         const remainingMilliseconds = timer.durationMilliseconds - elapsed;
-        const progress = Math.min(100, Math.max(0, elapsed / timer.durationMilliseconds * 100));
+        const progress = timer.durationMilliseconds > 0
+          ? Math.min(100, Math.max(0, elapsed / timer.durationMilliseconds * 100))
+          : 100;
         if (remainingMilliseconds < 0) {
           clock.textContent = "+" + formatTime(Math.abs(remainingMilliseconds));
         } else {
@@ -1786,8 +1788,15 @@
         return;
       }
 
-      timer.elapsedBeforePause = Math.max(0, elapsedMilliseconds() - minutesToSubtract * 60000);
-      timer.startedAt = Date.now();
+      if (timer.mode === "countdown") {
+        timer.durationMilliseconds = Math.min(
+          timer.durationMilliseconds,
+          Math.max(elapsedMilliseconds(), timer.durationMilliseconds - minutesToSubtract * 60000)
+        );
+      } else {
+        timer.elapsedBeforePause = Math.max(0, elapsedMilliseconds() - minutesToSubtract * 60000);
+        timer.startedAt = Date.now();
+      }
       saveTimer();
       updateClock();
     });
@@ -1803,8 +1812,12 @@
         return;
       }
 
-      timer.elapsedBeforePause = elapsedMilliseconds() + minutesToAdd * 60000;
-      timer.startedAt = Date.now();
+      if (timer.mode === "countdown") {
+        timer.durationMilliseconds = Math.min(1440 * 60000, timer.durationMilliseconds + minutesToAdd * 60000);
+      } else {
+        timer.elapsedBeforePause = elapsedMilliseconds() + minutesToAdd * 60000;
+        timer.startedAt = Date.now();
+      }
       saveTimer();
       updateClock();
     });
