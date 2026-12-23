@@ -1324,6 +1324,13 @@
     .time-fields label { display: grid; gap: 6px; }
     .time-fields input { width: 100%; min-width: 0; font-size: 16px; }
     .modal-error { color: var(--red-text); min-height: 1.5em; margin-top: 10px; }
+    #appDialogCancel[hidden] { display: none; }
+    #appDialogCancel[hidden] + button { grid-column: 1 / -1; }
+    body #appDialogConfirm.destructive-action, html[data-theme="dark"] body #appDialogConfirm.destructive-action {
+      border-color: var(--red-text);
+      background: transparent;
+      color: var(--red-text);
+    }
   </style>
 </head>
 <body>
@@ -1554,12 +1561,12 @@
 
   <dialog class="modal" id="timeAdjustmentModal" aria-labelledby="timeAdjustmentTitle">
     <div class="modal-box delete-modal-box app-modal-box">
-      <form id="timeAdjustmentForm" novalidate>
+      <form id="timeAdjustmentForm" method="dialog" novalidate>
         <h3 class="text-lg font-bold" id="timeAdjustmentTitle"></h3>
         <div class="time-fields">
-          <label>Hours<input class="input input-bordered" id="adjustHours" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" autofocus></label>
-          <label>Minutes<input class="input input-bordered" id="adjustMinutes" type="number" min="0" step="1" inputmode="numeric" autocomplete="off"></label>
-          <label>Seconds<input class="input input-bordered" id="adjustSeconds" type="number" min="0" step="1" inputmode="numeric" autocomplete="off"></label>
+          <label>Hours<input class="input input-bordered" id="adjustHours" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" aria-describedby="timeAdjustmentError" autofocus></label>
+          <label>Minutes<input class="input input-bordered" id="adjustMinutes" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" aria-describedby="timeAdjustmentError"></label>
+          <label>Seconds<input class="input input-bordered" id="adjustSeconds" type="number" min="0" step="1" inputmode="numeric" autocomplete="off" aria-describedby="timeAdjustmentError"></label>
         </div>
         <p class="modal-error" id="timeAdjustmentError" role="alert"></p>
         <div class="delete-modal-actions">
@@ -1570,9 +1577,19 @@
     </div>
   </dialog>
 
-  <dialog class="modal" id="deleteSessionModal">
-    <div class="modal-box delete-modal-box">
-      <h3 class="text-lg font-bold">Delete this session?</h3>
+  <dialog class="modal" id="appDialog" aria-labelledby="appDialogMessage">
+    <form method="dialog" class="modal-box delete-modal-box app-modal-box">
+      <h3 class="text-lg font-bold" id="appDialogMessage"></h3>
+      <div class="delete-modal-actions">
+        <button class="btn" id="appDialogCancel" type="submit" value="cancel">Keep</button>
+        <button class="btn" id="appDialogConfirm" type="submit" value="confirm">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="deleteSessionModal" aria-labelledby="deleteSessionTitle">
+    <div class="modal-box delete-modal-box app-modal-box">
+      <h3 class="text-lg font-bold" id="deleteSessionTitle">Delete this session?</h3>
       <p class="mt-2 text-sm text-base-content/70">
         This session will be discarded and will not be saved to your history.
       </p>
@@ -1666,6 +1683,23 @@
       localStorage.setItem(TIMER_KEY, JSON.stringify(timer));
     }
 
+    function showAppDialog(message, options = {}) {
+      const dialog = document.getElementById("appDialog");
+      const cancel = document.getElementById("appDialogCancel");
+      const confirm = document.getElementById("appDialogConfirm");
+      document.getElementById("appDialogMessage").textContent = message;
+      cancel.hidden = !options.cancel;
+      cancel.textContent = options.cancel || "";
+      confirm.textContent = options.confirm || "OK";
+      confirm.classList.toggle("destructive-action", Boolean(options.cancel));
+      dialog.returnValue = "";
+      return new Promise(resolve => {
+        dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), { once: true });
+        dialog.showModal();
+        (options.cancel ? cancel : confirm).focus();
+      });
+    }
+
     function showScreen(name) {
       Object.entries(screens).forEach(([key, element]) => {
         element.classList.toggle("active", key === name);
@@ -1730,8 +1764,8 @@
         deleteButton.className = "btn btn-error btn-outline btn-sm mr-2";
         deleteButton.textContent = "×";
         deleteButton.setAttribute("aria-label", `Delete ${session.nextTask || session.goal || "Untitled task"}`);
-        deleteButton.addEventListener("click", () => {
-          if (!window.confirm("Delete this previous task?")) return;
+        deleteButton.addEventListener("click", async () => {
+          if (!await showAppDialog("Delete this previous task?", { cancel: "Keep", confirm: "Delete" })) return;
 
           const originalIndex = sessions.length - 1 - reverseIndex;
           sessions.splice(originalIndex, 1);
@@ -1745,6 +1779,8 @@
           }
 
           updateFirstTask();
+          const nextButton = list.querySelector("button");
+          (nextButton || goalInput).focus();
         });
 
         row.appendChild(selectButton);
@@ -2301,7 +2337,7 @@
       const file = importFileInput.files[0];
       if (!file) return;
       if (file.size > 5 * 1024 * 1024) {
-        window.alert("This file is too large. Choose a JSON file smaller than 5 MB.");
+        await showAppDialog("This file is too large. Choose a JSON file smaller than 5 MB.");
         return;
       }
 
@@ -2313,7 +2349,7 @@
           throw new Error("Invalid session export");
         }
 
-        if (!window.confirm("Replace all existing sessions with this import?")) return;
+        if (!await showAppDialog("Replace all existing sessions with this import?", { cancel: "Keep", confirm: "Replace" })) return;
 
         saveSessions(parsed);
         const latestSession = [...parsed].reverse().find(session => session.nextTask);
@@ -2326,7 +2362,7 @@
         selectedDate = null;
         renderCalendar();
       } catch (error) {
-        window.alert("Could not import this file. Choose a valid SessionZero JSON export.");
+        await showAppDialog("Could not import this file. Choose a valid SessionZero JSON export.");
       }
     });
 
