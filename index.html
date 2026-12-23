@@ -1311,8 +1311,9 @@
     .workspace #startScreen.active, .workspace #historyScreen.active { height: 100%; }
     .book-page { height: 100%; min-height: 772px; overflow: visible; }
     .workspace #timerScreen { height: 100%; min-height: 772px; overflow: visible; }
-    #historyList { max-height: 570px; overflow-y: auto; }
-    #copyStatus { color: var(--muted); font-size: 16px; }
+    #historyList { max-height: 650px; overflow-y: auto; }
+    #copyDayButton { position: absolute; right: 85px; bottom: 38px; }
+    #copyDayButton:disabled { opacity: .5; cursor: default; }
   </style>
 </head>
 <body>
@@ -1512,11 +1513,8 @@
         <span class="page-number" aria-hidden="true">4</span>
         </div>
         <div class="book-page book-page-right history-entries-page">
-          <div class="mb-5">
-            <button class="btn" id="copyDayButton" type="button" disabled>Copy as text</button>
-            <span id="copyStatus" role="status" aria-live="polite"></span>
-          </div>
           <div class="mb-5" id="historyList"></div>
+          <button class="nsdr-button" id="copyDayButton" type="button" aria-live="polite" disabled>Copy as text</button>
           <span class="page-number" aria-hidden="true">5</span>
         </div>
       </section>
@@ -1610,6 +1608,7 @@
     let clockInterval = null;
     let calendarDate = new Date();
     let selectedDate = null;
+    let copyStatusTimeout = null;
 
     function readJSON(key, fallback) {
       try {
@@ -2074,7 +2073,8 @@
 
       document.getElementById("monthTitle").textContent = formatMonth(calendarDate);
       document.getElementById("copyDayButton").disabled = !selectedDate;
-      document.getElementById("copyStatus").textContent = "";
+      clearTimeout(copyStatusTimeout);
+      document.getElementById("copyDayButton").textContent = "Copy as text";
 
       const totals = {};
       sessions.forEach(session => {
@@ -2206,8 +2206,9 @@
       if (!selectedDate) return;
       const dateKey = selectedDate;
       const text = dayAsText(dateKey);
-      const status = document.getElementById("copyStatus");
-      status.textContent = "";
+      const button = document.getElementById("copyDayButton");
+      clearTimeout(copyStatusTimeout);
+      button.textContent = "Copy as text";
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           try {
@@ -2218,9 +2219,12 @@
         } else {
           copyWithSelection(text);
         }
-        if (selectedDate === dateKey) status.textContent = "Copied";
+        if (selectedDate === dateKey) button.textContent = "Copied";
       } catch (error) {
-        if (selectedDate === dateKey) status.textContent = "Could not copy. Please try again.";
+        if (selectedDate === dateKey) button.textContent = "Copy failed";
+      }
+      if (selectedDate === dateKey) {
+        copyStatusTimeout = setTimeout(() => { button.textContent = "Copy as text"; }, 3000);
       }
     });
 
