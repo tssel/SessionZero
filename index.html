@@ -1950,14 +1950,12 @@
       }
 
       const adjustment = seconds * 1000;
-      if (timer.mode === "countdown") {
-        if (timeAdjustmentDirection > 0) {
-          timer.durationMilliseconds = Math.min(1440 * 60000, timer.durationMilliseconds + adjustment);
-        } else {
-          // Before zero, stop at zero; in extra time, grow the extra time.
-          const floor = elapsed > timer.durationMilliseconds ? 0 : elapsed;
-          timer.durationMilliseconds = Math.max(floor, timer.durationMilliseconds - adjustment);
-        }
+      // Before zero, change the countdown length (below the time worked means extra time).
+      // In extra time, and for the stopwatch, change the time worked.
+      if (timer.mode === "countdown" && elapsed <= timer.durationMilliseconds) {
+        timer.durationMilliseconds = timeAdjustmentDirection > 0
+          ? Math.min(1440 * 60000, timer.durationMilliseconds + adjustment)
+          : timer.durationMilliseconds - adjustment;
       } else {
         timer.elapsedBeforePause = Math.max(0, elapsed + timeAdjustmentDirection * adjustment);
         timer.startedAt = Date.now();
