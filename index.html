@@ -1347,6 +1347,8 @@
     .time-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
     .time-fields label { display: grid; gap: 6px; }
     .time-fields input { width: 100%; min-width: 0; font-size: 16px; }
+    #timerDurationField .time-fields { margin-top: 0; }
+    #timerDurationError { margin-top: 4px; }
     .modal-error { color: var(--red-text); min-height: 1.5em; margin-top: 10px; }
     #appDialogCancel[hidden] { display: none; }
     #appDialogCancel[hidden] + button { grid-column: 1 / -1; }
@@ -1454,11 +1456,15 @@
           </div>
         </fieldset>
 
-        <div class="mb-5 hidden" id="timerDurationField">
-          <label class="field-label" for="timerDurationInput">Timer duration</label>
-          <input class="input input-bordered w-full" id="timerDurationInput" type="number" min="1" max="1440" step="1" value="25" aria-describedby="timerDurationHint">
-          <span class="mt-2 block text-xs text-base-content/60" id="timerDurationHint">Minutes</span>
-        </div>
+        <fieldset class="hidden" id="timerDurationField">
+          <legend class="field-label">Timer duration</legend>
+          <div class="time-fields">
+            <label>Hours<input class="input input-bordered" id="durationHours" type="number" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" aria-describedby="timerDurationError"></label>
+            <label>Minutes<input class="input input-bordered" id="durationMinutes" type="number" min="0" step="1" value="25" inputmode="numeric" autocomplete="off" aria-describedby="timerDurationError"></label>
+            <label>Seconds<input class="input input-bordered" id="durationSeconds" type="number" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" aria-describedby="timerDurationError"></label>
+          </div>
+          <p class="modal-error" id="timerDurationError" role="alert"></p>
+        </fieldset>
 
         <button class="btn primary-action w-full" id="startButton" type="button" disabled>
           <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
@@ -1670,7 +1676,8 @@
     const stopwatchMode = document.getElementById("stopwatchMode");
     const countdownMode = document.getElementById("countdownMode");
     const timerDurationField = document.getElementById("timerDurationField");
-    const timerDurationInput = document.getElementById("timerDurationInput");
+    const timerDurationError = document.getElementById("timerDurationError");
+    const durationFields = ["durationHours", "durationMinutes", "durationSeconds"].map(id => document.getElementById(id));
     const subtractMinuteButton = document.getElementById("subtractMinuteButton");
     const addMinuteButton = document.getElementById("addMinuteButton");
     const timeAdjustmentModal = document.getElementById("timeAdjustmentModal");
@@ -1802,7 +1809,7 @@
 
         selectButton.addEventListener("click", () => {
           goalInput.value = session.nextTask || session.goal || "";
-          startButton.disabled = goalInput.value.trim().length === 0;
+          updateStartButton();
           goalInput.focus();
         });
 
@@ -1884,13 +1891,30 @@
       }
     }
 
-    goalInput.addEventListener("input", () => {
-      startButton.disabled = goalInput.value.trim().length === 0;
-    });
+    // Returns NaN unless every field is blank or a whole, non-negative number.
+    function readSeconds(fields) {
+      const values = fields.map(field => field.value.trim());
+      if (fields.some(field => field.validity.badInput) ||
+          values.some(value => value !== "" && !/^\d+$/.test(value))) return NaN;
+      const [hours, minutes, seconds] = values.map(Number);
+      const total = hours * 3600 + minutes * 60 + seconds;
+      return Number.isSafeInteger(total * 1000) ? total : NaN;
+    }
+
+    function updateStartButton() {
+      const seconds = readSeconds(durationFields);
+      const invalid = countdownMode.checked && !(seconds > 0 && seconds <= 86400);
+      timerDurationError.textContent = invalid ? "Enter a time above zero, up to 24 hours." : "";
+      startButton.disabled = invalid || goalInput.value.trim().length === 0;
+    }
+
+    goalInput.addEventListener("input", updateStartButton);
+    durationFields.forEach(field => field.addEventListener("input", updateStartButton));
 
     [stopwatchMode, countdownMode].forEach(modeInput => {
       modeInput.addEventListener("change", () => {
         timerDurationField.classList.toggle("hidden", !countdownMode.checked);
+        updateStartButton();
       });
     });
 
@@ -1912,13 +1936,8 @@
     timeAdjustmentForm.addEventListener("submit", event => {
       event.preventDefault();
       if (!timer) return;
-      const values = timeFields.map(field => field.value.trim());
-      const numbers = values.map(value => value === "" ? 0 : Number(value));
-      const seconds = numbers[0] * 3600 + numbers[1] * 60 + numbers[2];
-      if (timeFields.some(field => field.validity.badInput) ||
-          values.some(value => value !== "" && !/^\d+$/.test(value)) ||
-          numbers.some(number => !Number.isSafeInteger(number)) ||
-          !Number.isSafeInteger(seconds) || seconds <= 0 || !Number.isSafeInteger(seconds * 1000)) {
+      const seconds = readSeconds(timeFields);
+      if (!(seconds > 0)) {
         timeAdjustmentError.textContent = "Enter a time greater than zero using whole, non-negative numbers.";
         return;
       }
@@ -1953,12 +1972,11 @@
       if (!goal) return;
 
       const mode = countdownMode.checked ? "countdown" : "stopwatch";
-      const durationMinutes = Math.min(1440, Math.max(1, Number(timerDurationInput.value) || 25));
 
       timer = {
         goal,
         mode,
-        durationMilliseconds: mode === "countdown" ? durationMinutes * 60000 : 0,
+        durationMilliseconds: mode === "countdown" ? readSeconds(durationFields) * 1000 : 0,
         startedAt: Date.now(),
         elapsedBeforePause: 0,
         paused: false
