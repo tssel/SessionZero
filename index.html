@@ -1935,7 +1935,9 @@
         if (timeAdjustmentDirection > 0) {
           timer.durationMilliseconds = Math.min(1440 * 60000, timer.durationMilliseconds + adjustment);
         } else {
-          timer.durationMilliseconds = Math.min(timer.durationMilliseconds, Math.max(elapsed, timer.durationMilliseconds - adjustment));
+          // Before zero, stop at zero; in extra time, grow the extra time.
+          const floor = elapsed > timer.durationMilliseconds ? 0 : elapsed;
+          timer.durationMilliseconds = Math.max(floor, timer.durationMilliseconds - adjustment);
         }
       } else {
         timer.elapsedBeforePause = Math.max(0, elapsed + timeAdjustmentDirection * adjustment);
