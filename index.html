@@ -1957,10 +1957,9 @@
           ? Math.min(1440 * 60000, timer.durationMilliseconds + adjustment)
           : timer.durationMilliseconds - adjustment;
       } else if (timer.mode === "countdown" && timeAdjustmentDirection < 0) {
-        // Remove extra time only, never going back into the countdown.
-        const removed = Math.min(adjustment, elapsed - timer.durationMilliseconds);
-        timer.elapsedBeforePause = Math.max(0, elapsed - removed);
-        timer.durationMilliseconds += Math.max(0, removed - elapsed);
+        // Anything beyond the extra time goes back onto the countdown.
+        timer.elapsedBeforePause = Math.max(0, elapsed - adjustment);
+        timer.durationMilliseconds += Math.max(0, adjustment - elapsed);
         timer.startedAt = Date.now();
       } else {
         timer.elapsedBeforePause = Math.max(0, elapsed + timeAdjustmentDirection * adjustment);
